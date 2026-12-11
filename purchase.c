@@ -125,6 +125,8 @@ static int Delete_stock(Store *s, Product *product, int number)
             Batch *temp = (*ptr_batch)->next;
             free(*ptr_batch);
             *ptr_batch = temp;
+
+            if (*ptr_batch == NULL) product->tail = NULL;
         }
         else
         {
